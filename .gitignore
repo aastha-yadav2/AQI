@@ -4,3 +4,15 @@ dist/
 .env.local
 server/data/store.json
 *.log
+
+# Build artifacts
+*.tsbuildinfo
+client/tsconfig.tsbuildinfo
+
+# Agent / tool files (not source code)
+brag-output/
+.agents/
+skills-lock.json
+
+# Coverage
+coverage/

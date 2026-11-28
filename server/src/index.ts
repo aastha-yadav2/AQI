@@ -39,6 +39,30 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
+// Handle JSON parse errors and body-too-large before they become 500s
+app.use(
+  (err: unknown, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (err && typeof err === 'object') {
+      const e = err as { type?: string; status?: number; statusCode?: number };
+      if (e.type === 'entity.parse.failed') {
+        res.status(400).json({ error: 'Invalid JSON in request body' });
+        return;
+      }
+      if (e.status === 413 || e.statusCode === 413 || e.type === 'entity.too.large') {
+        res.status(413).json({ error: 'Request body too large' });
+        return;
+      }
+      // CORS rejection → 403 instead of 500
+      const msg = (e as { message?: string }).message || '';
+      if (msg.startsWith('CORS origin not allowed')) {
+        res.status(403).json({ error: msg });
+        return;
+      }
+    }
+    next(err);
+  }
+);
+
 // Simple structured request logger
 app.use((req, res, next) => {
   const start = Date.now();
