@@ -10,6 +10,10 @@ export const env = {
   port: Number(process.env.PORT || 3001),
   nodeEnv: process.env.NODE_ENV || 'development',
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+  corsOrigins: (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean),
   geminiApiKey: process.env.GEMINI_API_KEY?.trim() || '',
   geminiModel: process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash',
   supabaseUrl: process.env.SUPABASE_URL?.trim() || '',

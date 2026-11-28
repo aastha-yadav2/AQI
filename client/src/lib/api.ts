@@ -13,13 +13,37 @@ import type {
   WhatIfResponse,
 } from '@/types/breathewise';
 
-const API_BASE = '/api';
+const DEFAULT_PROD_API_ORIGIN = 'https://aqi-1pax.onrender.com';
+
+export function resolveApiBaseUrl(): string {
+  const configured = import.meta.env.VITE_API_URL?.trim();
+  if (configured) {
+    const cleaned = configured.replace(/\/+$/, '');
+    return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+  }
+  if (import.meta.env.DEV) {
+    return '/api';
+  }
+  return `${DEFAULT_PROD_API_ORIGIN}/api`;
+}
+
+const API_BASE = resolveApiBaseUrl();
 
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${url}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  });
+  const path = url.startsWith('/') ? url : `/${url}`;
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      headers: { 'Content-Type': 'application/json' },
+      ...options,
+    });
+  } catch (err) {
+    throw new Error(
+      err instanceof Error
+        ? `Network error reaching BreatheWise API: ${err.message}`
+        : 'Network error reaching BreatheWise API'
+    );
+  }
   if (!res.ok) {
     const errBody = await res.json().catch(() => ({}));
     throw new Error(errBody.error || `Request failed (${res.status})`);
