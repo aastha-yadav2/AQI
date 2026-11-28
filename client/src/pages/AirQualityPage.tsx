@@ -121,7 +121,12 @@ export function AirQualityPage() {
         </p>
         <div className="h-56 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={environment?.hourly ?? []}>
+            <BarChart
+              accessibilityLayer
+              title="Hourly PM2.5 forecast"
+              desc="Forecast PM2.5 concentration in micrograms per cubic meter for each hour."
+              data={environment?.hourly ?? []}
+            >
               <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#7D8781' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fill: '#7D8781' }} axisLine={false} tickLine={false} width={36} />
               <Tooltip

@@ -45,8 +45,15 @@ async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
     );
   }
   if (!res.ok) {
-    const errBody = await res.json().catch(() => ({}));
-    throw new Error(errBody.error || `Request failed (${res.status})`);
+    const errorBody: unknown = await res.json().catch(() => null);
+    const message =
+      typeof errorBody === 'object' &&
+      errorBody !== null &&
+      'error' in errorBody &&
+      typeof errorBody.error === 'string'
+        ? errorBody.error
+        : `Request failed (${res.status})`;
+    throw new Error(message);
   }
   return res.json() as Promise<T>;
 }

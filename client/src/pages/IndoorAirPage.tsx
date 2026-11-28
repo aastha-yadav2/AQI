@@ -75,8 +75,9 @@ export function IndoorAirPage() {
 
           <div className="space-y-3 text-xs">
             <div>
-              <label className="block font-medium mb-1">Home type</label>
+              <label htmlFor="indoor-home-type" className="block font-medium mb-1">Home type</label>
               <select
+                id="indoor-home-type"
                 value={homeType}
                 onChange={(e) => setHomeType(e.target.value as typeof homeType)}
                 className="w-full h-9 rounded-xl border border-[#163C35]/15 px-3 bg-[#F2F4EC]/40"
@@ -90,8 +91,9 @@ export function IndoorAirPage() {
 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="block font-medium mb-1">Room size (sq ft)</label>
+                <label htmlFor="indoor-room-size" className="block font-medium mb-1">Room size (sq ft)</label>
                 <input
+                  id="indoor-room-size"
                   type="number"
                   min={50}
                   max={5000}
@@ -101,8 +103,9 @@ export function IndoorAirPage() {
                 />
               </div>
               <div>
-                <label className="block font-medium mb-1">Household size</label>
+                <label htmlFor="indoor-household-size" className="block font-medium mb-1">Household size</label>
                 <input
+                  id="indoor-household-size"
                   type="number"
                   min={1}
                   max={20}
@@ -114,8 +117,9 @@ export function IndoorAirPage() {
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Ventilation</label>
+              <label htmlFor="indoor-ventilation" className="block font-medium mb-1">Ventilation</label>
               <select
+                id="indoor-ventilation"
                 value={ventilationAvailability}
                 onChange={(e) => setVentilationAvailability(e.target.value as typeof ventilationAvailability)}
                 className="w-full h-9 rounded-xl border border-[#163C35]/15 px-3 bg-[#F2F4EC]/40"
@@ -127,8 +131,9 @@ export function IndoorAirPage() {
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Cooking fuel</label>
+              <label htmlFor="indoor-cooking-fuel" className="block font-medium mb-1">Cooking fuel</label>
               <select
+                id="indoor-cooking-fuel"
                 value={cookingFuel}
                 onChange={(e) => setCookingFuel(e.target.value as typeof cookingFuel)}
                 className="w-full h-9 rounded-xl border border-[#163C35]/15 px-3 bg-[#F2F4EC]/40"
@@ -141,8 +146,9 @@ export function IndoorAirPage() {
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Budget</label>
+              <label htmlFor="indoor-budget" className="block font-medium mb-1">Budget</label>
               <select
+                id="indoor-budget"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value as BudgetTier)}
                 className="w-full h-9 rounded-xl border border-[#163C35]/15 px-3 bg-[#F2F4EC]/40"

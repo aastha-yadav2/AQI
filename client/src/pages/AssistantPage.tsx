@@ -175,6 +175,7 @@ export function AssistantPage() {
           className="border-t border-[#163C35]/10 bg-white p-3 flex items-center gap-2"
         >
           <input
+            aria-label="Ask BreatheWise a question"
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}

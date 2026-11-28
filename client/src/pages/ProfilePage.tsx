@@ -122,7 +122,12 @@ export function ProfilePage() {
 
             <div className="md:col-span-5 h-32 bg-white rounded-xl p-2">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={insights.weeklyProgress}>
+                <BarChart
+                  accessibilityLayer
+                  title="Weekly completed actions"
+                  desc="Number of completed adaptation actions for each day of the week."
+                  data={insights.weeklyProgress}
+                >
                   <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#7D8781' }} axisLine={false} tickLine={false} />
                   <YAxis hide />
                   <Tooltip />
@@ -144,8 +149,9 @@ export function ProfilePage() {
 
           <form onSubmit={handleSave} className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-medium mb-1">Display Name</label>
+              <label htmlFor="profile-name" className="block font-medium mb-1">Display Name</label>
               <input
+                id="profile-name"
                 type="text"
                 required
                 value={form.name}
@@ -155,8 +161,9 @@ export function ProfilePage() {
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Occupation / Lifestyle</label>
+              <label htmlFor="profile-occupation" className="block font-medium mb-1">Occupation / Lifestyle</label>
               <input
+                id="profile-occupation"
                 type="text"
                 value={form.occupationLifestyle}
                 onChange={(e) => setForm({ ...form, occupationLifestyle: e.target.value })}
@@ -165,8 +172,9 @@ export function ProfilePage() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block font-medium mb-1">Typical Daily Routine</label>
+              <label htmlFor="profile-routine" className="block font-medium mb-1">Typical Daily Routine</label>
               <input
+                id="profile-routine"
                 type="text"
                 value={form.dailyRoutine}
                 onChange={(e) => setForm({ ...form, dailyRoutine: e.target.value })}
@@ -175,8 +183,9 @@ export function ProfilePage() {
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Outdoor Activities (comma-separated)</label>
+              <label htmlFor="profile-outdoor-activities" className="block font-medium mb-1">Outdoor Activities (comma-separated)</label>
               <input
+                id="profile-outdoor-activities"
                 type="text"
                 value={form.outdoorActivities.join(', ')}
                 onChange={(e) =>
@@ -193,8 +202,9 @@ export function ProfilePage() {
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Preferred Transportation</label>
+              <label htmlFor="profile-transport" className="block font-medium mb-1">Preferred Transportation</label>
               <select
+                id="profile-transport"
                 value={form.preferredTransport}
                 onChange={(e) =>
                   setForm({ ...form, preferredTransport: e.target.value as TransportMode })
@@ -210,8 +220,9 @@ export function ProfilePage() {
             </div>
 
             <div>
-              <label className="block font-medium mb-1">Budget Tier</label>
+              <label htmlFor="profile-budget" className="block font-medium mb-1">Budget Tier</label>
               <select
+                id="profile-budget"
                 value={form.budget}
                 onChange={(e) => setForm({ ...form, budget: e.target.value as BudgetTier })}
                 className="w-full h-10 rounded-xl border border-[#163C35]/15 px-3 text-sm bg-[#F2F4EC]/40"
@@ -223,10 +234,11 @@ export function ProfilePage() {
             </div>
 
             <div>
-              <label className="block font-medium mb-1">
+              <label htmlFor="profile-respiratory-sensitivity" className="block font-medium mb-1">
                 Respiratory Sensitivity (Optional — no medical diagnosis made)
               </label>
               <select
+                id="profile-respiratory-sensitivity"
                 value={form.respiratorySensitivity}
                 onChange={(e) =>
                   setForm({

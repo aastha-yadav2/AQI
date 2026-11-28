@@ -131,6 +131,7 @@ export function WhatIfPlannerPage() {
           </h2>
 
           <form
+            aria-busy={loading}
             onSubmit={(e) => {
               e.preventDefault();
               void runEvaluation();
@@ -138,8 +139,9 @@ export function WhatIfPlannerPage() {
             className="space-y-4"
           >
             <div>
-              <label className="block text-xs font-medium text-[#1E2522] mb-1">Activity</label>
+              <label htmlFor="what-if-activity" className="block text-xs font-medium text-[#1E2522] mb-1">Activity</label>
               <input
+                id="what-if-activity"
                 type="text"
                 required
                 value={activity}
@@ -151,9 +153,10 @@ export function WhatIfPlannerPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#1E2522] mb-1">Planned Time</label>
+                <label htmlFor="what-if-time" className="block text-xs font-medium text-[#1E2522] mb-1">Planned Time</label>
                 <input
-                  type="text"
+                  id="what-if-time"
+                  type="time"
                   required
                   value={plannedTime}
                   onChange={(e) => setPlannedTime(e.target.value)}
@@ -162,8 +165,9 @@ export function WhatIfPlannerPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#1E2522] mb-1">Duration (min)</label>
+                <label htmlFor="what-if-duration" className="block text-xs font-medium text-[#1E2522] mb-1">Duration (min)</label>
                 <input
+                  id="what-if-duration"
                   type="number"
                   min={5}
                   max={720}
@@ -176,8 +180,9 @@ export function WhatIfPlannerPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1E2522] mb-1">Location</label>
+              <label htmlFor="what-if-location" className="block text-xs font-medium text-[#1E2522] mb-1">Location</label>
               <input
+                id="what-if-location"
                 type="text"
                 required
                 value={location}
@@ -187,8 +192,9 @@ export function WhatIfPlannerPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1E2522] mb-1">Transportation</label>
+              <label htmlFor="what-if-transport" className="block text-xs font-medium text-[#1E2522] mb-1">Transportation</label>
               <select
+                id="what-if-transport"
                 value={transportMode}
                 onChange={(e) => setTransportMode(e.target.value as TransportMode)}
                 className="w-full h-10 rounded-xl border border-[#163C35]/15 px-3 text-sm bg-[#F2F4EC]/40"
@@ -201,7 +207,10 @@ export function WhatIfPlannerPage() {
               </select>
             </div>
 
-            {err && <p className="text-xs text-red-700">{err}</p>}
+            <p className="sr-only" role="status">
+              {loading ? 'Evaluating your plan.' : result ? 'Plan evaluation complete.' : ''}
+            </p>
+            {err && <p className="text-xs text-red-700" role="alert">{err}</p>}
 
             <Button type="submit" className="w-full" disabled={loading}>
               <Sparkles className="h-4 w-4" />

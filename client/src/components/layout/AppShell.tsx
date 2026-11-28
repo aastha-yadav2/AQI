@@ -50,6 +50,7 @@ export function AppShell() {
   const [searchResults, setSearchResults] = useState<
     Array<{ id: string; label: string; latitude: number; longitude: number }>
   >([]);
+  const [searchError, setSearchError] = useState<string | null>(null);
   const [searching, setSearching] = useState(false);
   const [searchAttempted, setSearchAttempted] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
@@ -59,10 +60,14 @@ export function AppShell() {
     if (!searchQuery.trim()) return;
     setSearching(true);
     setSearchAttempted(false);
+    setSearchError(null);
     try {
       const res = await api.searchLocations(searchQuery);
       setSearchResults(res.results);
       setSearchAttempted(true);
+    } catch (err) {
+      setSearchResults([]);
+      setSearchError(err instanceof Error ? err.message : 'Location search failed');
     } finally {
       setSearching(false);
     }
@@ -161,6 +166,7 @@ export function AppShell() {
                 <div className="relative flex-1">
                   <Search className="h-3.5 w-3.5 text-[#7D8781] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
+                    aria-label="Search city for live air data"
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -178,6 +184,7 @@ export function AppShell() {
                 <button
                   type="button"
                   onClick={useCurrentLocation}
+                  aria-label="Use current GPS location"
                   title="Use current GPS location"
                   className="h-9 w-9 rounded-xl bg-white border border-[#163C35]/15 flex items-center justify-center hover:bg-[#C9E7D7]/40 cursor-pointer"
                 >
@@ -185,11 +192,22 @@ export function AppShell() {
                 </button>
               </form>
 
-              {(searchResults.length > 0 || searchAttempted) && (
+              {(searchResults.length > 0 || searchAttempted || searchError) && (
                 <div className="absolute left-0 right-0 mt-1.5 rounded-xl border border-[#163C35]/15 bg-white shadow-lg z-30 overflow-hidden">
-                  {searchResults.length === 0 ? (
+                  {searchError ? (
+                    <div className="px-3.5 py-2.5 text-xs text-red-700 flex items-center justify-between gap-3" role="alert">
+                      <span>{searchError}</span>
+                      <button
+                        type="button"
+                        onClick={() => setSearchError(null)}
+                        className="text-[#163C35] font-medium cursor-pointer"
+                      >
+                        Dismiss
+                      </button>
+                    </div>
+                  ) : searchResults.length === 0 ? (
                     <div className="px-3.5 py-2.5 text-xs text-[#7D8781] flex items-center justify-between">
-                      <span>No matching locations found.</span>
+                      <span role="status">No matching locations found.</span>
                       <button
                         type="button"
                         onClick={() => setSearchAttempted(false)}
@@ -283,7 +301,7 @@ export function AppShell() {
 
         {error && (
           <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4">
-            <div className="rounded-xl border border-[#1E2522]/15 bg-[#F5D8B7]/60 px-4 py-2.5 text-xs text-[#1E2522]">
+            <div className="rounded-xl border border-[#1E2522]/15 bg-[#F5D8B7]/60 px-4 py-2.5 text-xs text-[#1E2522]" role="alert">
               {error}
             </div>
           </div>
