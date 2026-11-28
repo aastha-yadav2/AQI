@@ -15,6 +15,9 @@ app.use(helmet({ contentSecurityPolicy: false }));
 const allowedOrigins = new Set<string>([
   'http://localhost:5173',
   'http://127.0.0.1:5173',
+  'http://localhost:3001',
+  'http://127.0.0.1:3001',
+  'https://aqi-1pax.onrender.com',
   ...env.corsOrigins,
 ]);
 
